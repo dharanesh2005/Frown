@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: d-1
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: forwin
+  template:
+    metadata:
+      labels:
+        app: forwin
+    spec:
+      containers:
+        - name: c1
+          image: forwin1.1
+          ports:
+            - containerPort: 80
